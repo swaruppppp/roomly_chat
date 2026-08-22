@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import queryString from 'query-string';
-import io from "socket.io-client";
+import io from 'socket.io-client';
 
 import TextContainer from '../TextContainer/TextContainer';
 import Messages from '../Messages/Messages';
@@ -13,56 +13,55 @@ const ENDPOINT = process.env.REACT_APP_SERVER_URL || 'http://localhost:5000';
 
 let socket;
 
-const Chat = ({ location }) => {
+const Chat = ({ location, theme, onToggleTheme }) => {
   const [name, setName] = useState('');
   const [room, setRoom] = useState('');
-  const [users, setUsers] = useState('');
+  const [users, setUsers] = useState([]);
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState([]);
 
   useEffect(() => {
-    const { name, room } = queryString.parse(location.search);
+    const { name: nextName, room: nextRoom } = queryString.parse(location.search);
 
     socket = io(ENDPOINT);
+    setRoom(nextRoom || '');
+    setName(nextName || '');
 
-    setRoom(room);
-    setName(name)
-
-    socket.emit('join', { name, room }, (error) => {
-      if(error) {
-        alert(error);
-      }
+    socket.emit('join', { name: nextName, room: nextRoom }, (error) => {
+      if (error) alert(error);
     });
-  }, [ENDPOINT, location.search]);
-  
+
+    return () => socket.disconnect();
+  }, [location.search]);
+
   useEffect(() => {
-    socket.on('message', message => {
-      setMessages(messages => [ ...messages, message ]);
+    socket.on('message', (nextMessage) => {
+      setMessages((currentMessages) => [...currentMessages, nextMessage]);
     });
-    
-    socket.on("roomData", ({ users }) => {
-      setUsers(users);
-    });
-}, []);
+
+    socket.on('roomData', ({ users: roomUsers }) => setUsers(roomUsers));
+  }, []);
 
   const sendMessage = (event) => {
     event.preventDefault();
 
-    if(message) {
-      socket.emit('sendMessage', message, () => setMessage(''));
+    if (message.trim()) {
+      socket.emit('sendMessage', message.trim(), () => setMessage(''));
     }
-  }
+  };
 
   return (
-    <div className="outerContainer">
-      <div className="container">
-          <InfoBar room={room} />
+    <main className="chatPage">
+      <section className="chatShell" aria-label="Chat room">
+        <div className="conversationPanel">
+          <InfoBar room={room} userCount={users.length} theme={theme} onToggleTheme={onToggleTheme} />
           <Messages messages={messages} name={name} />
           <Input message={message} setMessage={setMessage} sendMessage={sendMessage} />
-      </div>
-      <TextContainer users={users}/>
-    </div>
+        </div>
+        <TextContainer users={users} room={room} />
+      </section>
+    </main>
   );
-}
+};
 
 export default Chat;

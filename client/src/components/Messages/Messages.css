@@ -1,5 +1,3 @@
-.messages {
-  padding: 5% 0;
-  overflow: auto;
-  flex: auto;
-}
+.messages { flex: 1; min-height: 0; padding: 24px 26px; overflow: auto; background: linear-gradient(180deg, #fcfdff 0%, #f8faff 100%); }
+.messages > div + div { margin-top: 14px; }
+@media (max-width: 480px) { .messages { padding: 20px 16px; } }

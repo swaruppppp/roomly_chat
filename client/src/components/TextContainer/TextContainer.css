@@ -1,33 +1,3 @@
-.textContainer {
-  display: flex;
-  flex-direction: column;
-  margin-left: 100px;
-  color: white;
-  height: 60%;
-  justify-content: space-between;
-}
-
-.activeContainer {
-  display: flex;
-  align-items: center;
-  margin-bottom: 50%;
-}
-
-.activeItem {
-  display: flex;
-  align-items: center;
-}
-
-.activeContainer img {
-  padding-left: 10px;
-}
-
-.textContainer h1 {
-  margin-bottom: 0px;
-}
-
-@media (min-width: 320px) and (max-width: 1200px) {
-  .textContainer {
-    display: none;
-  }
-}
+.membersPanel { padding: 31px 24px 24px; display: flex; flex-direction: column; border-left: 1px solid #edf0f5; background: #fafbfe; }.membersHeader .eyebrow { margin-bottom: 7px; }.membersHeader h2 { margin: 0; color: #1b263a; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; letter-spacing: -0.035em; }.membersHeader > p:last-child { margin: 8px 0 24px; color: #8894a8; font-size: 13px; line-height: 1.5; text-transform: capitalize; }
+.memberList { display: grid; gap: 8px; }.memberItem { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; }.memberItem:hover { background: #f0f3fa; }.memberAvatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: #596cb1; background: #e9edfb; font-size: 12px; font-weight: 800; }.memberName { min-width: 0; flex: 1; overflow: hidden; color: #4b5870; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }.memberOnline { width: 8px; height: 8px; border-radius: 50%; background: #2ac483; }.emptyMembers { margin: 0; color: #99a3b3; font-size: 13px; }.membersTip { margin-top: auto; padding: 14px; border-radius: 14px; color: #68758b; background: #eff3fa; font-size: 12px; line-height: 1.5; }.membersTip span { margin-right: 5px; color: #536fd8; }
+@media (max-width: 760px) { .membersPanel { display: none; } }

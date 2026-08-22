@@ -1,37 +1,25 @@
 import React from 'react';
-
+import ReactEmoji from 'react-emoji';
 import './Message.css';
 
-import ReactEmoji from 'react-emoji';
-
 const Message = ({ message: { text, user }, name }) => {
-  let isSentByCurrentUser = false;
+  const currentUser = name.trim().toLowerCase();
+  const isSystemMessage = user.toLowerCase() === 'admin';
+  const isSentByCurrentUser = user === currentUser;
 
-  const trimmedName = name.trim().toLowerCase();
-
-  if(user === trimmedName) {
-    isSentByCurrentUser = true;
+  if (isSystemMessage) {
+    return <div className="systemMessage"><span>Room update</span>{ReactEmoji.emojify(text)}</div>;
   }
 
   return (
-    isSentByCurrentUser
-      ? (
-        <div className="messageContainer justifyEnd">
-          <p className="sentText pr-10">{trimmedName}</p>
-          <div className="messageBox backgroundBlue">
-            <p className="messageText colorWhite">{ReactEmoji.emojify(text)}</p>
-          </div>
-        </div>
-        )
-        : (
-          <div className="messageContainer justifyStart">
-            <div className="messageBox backgroundLight">
-              <p className="messageText colorDark">{ReactEmoji.emojify(text)}</p>
-            </div>
-            <p className="sentText pl-10 ">{user}</p>
-          </div>
-        )
+    <article className={`messageContainer ${isSentByCurrentUser ? 'messageOwn' : 'messageOther'}`}>
+      {!isSentByCurrentUser && <div className="messageAvatar" aria-hidden="true">{user.charAt(0).toUpperCase()}</div>}
+      <div className="messageContent">
+        <p className="senderName">{isSentByCurrentUser ? 'You' : user}</p>
+        <div className="messageBox"><p>{ReactEmoji.emojify(text)}</p></div>
+      </div>
+    </article>
   );
-}
+};
 
 export default Message;

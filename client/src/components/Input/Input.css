@@ -1,27 +1,9 @@
-.form {
-  display: flex;
-  border-top: 2px solid #D3D3D3;
-}
-
-.input {
-  border: none;
-  border-radius: 0;
-  padding: 5%;
-  width: 80%;
-  font-size: 1.2em;
-}
-
-input:focus, textarea:focus, select:focus{
-  outline: none;
-}
-
-.sendButton {
-  color: #fff !important;
-  text-transform: uppercase;
-  text-decoration: none;
-  background: #2979FF;
-  padding: 20px;
-  display: inline-block;
-  border: none;
-  width: 20%;
-}
+.messageForm { padding: 16px 20px 20px; display: flex; gap: 10px; border-top: 1px solid #edf0f5; background: #fff; }
+.messageInput { min-width: 0; flex: 1; height: 50px; padding: 0 17px; border: 1px solid #e3e9f1; border-radius: 14px; color: #1f2a3d; background: #f8fafc; font: inherit; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.messageInput::placeholder { color: #9aa5b6; }
+.messageInput:focus { border-color: #7690ef; background: #fff; box-shadow: 0 0 0 4px #eef1ff; outline: 0; }
+.sendButton { min-width: 106px; border: 0; border-radius: 14px; color: #fff; background: #405ed7; font: inherit; font-weight: 700; cursor: pointer; transition: transform 150ms ease, background 150ms ease; }
+.sendButton span + span { margin-left: 8px; font-size: 18px; }
+.sendButton:hover:not(:disabled) { background: #324ec6; transform: translateY(-1px); }
+.sendButton:disabled { cursor: not-allowed; opacity: 0.45; }
+@media (max-width: 480px) { .messageForm { padding: 12px 14px 16px; } .sendButton { min-width: 50px; } .sendButton span:first-child { display: none; } .sendButton span + span { margin: 0; } }

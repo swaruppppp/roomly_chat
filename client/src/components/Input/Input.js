@@ -1,19 +1,22 @@
 import React from 'react';
-
 import './Input.css';
 
 const Input = ({ setMessage, sendMessage, message }) => (
-  <form className="form">
+  <form className="messageForm" onSubmit={sendMessage}>
+    <label className="srOnly" htmlFor="message">Message</label>
     <input
-      className="input"
+      id="message"
+      className="messageInput"
       type="text"
-      placeholder="Type a message..."
+      placeholder="Write a message…"
       value={message}
+      autoComplete="off"
       onChange={({ target: { value } }) => setMessage(value)}
-      onKeyPress={event => event.key === 'Enter' ? sendMessage(event) : null}
     />
-    <button className="sendButton" onClick={e => sendMessage(e)}>Send</button>
+    <button className="sendButton" type="submit" disabled={!message.trim()}>
+      <span>Send</span><span aria-hidden="true">↑</span>
+    </button>
   </form>
-)
+);
 
 export default Input;
