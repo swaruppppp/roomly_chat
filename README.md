@@ -21,27 +21,53 @@ server/  Express and Socket.IO backend (runs on http://localhost:5000)
 - Node.js 18 or later
 - npm
 
-## Run locally
+## Run locally on Windows
 
-Install and start the backend in one terminal:
+You need **two PowerShell terminals** open at the same time: one runs the backend and the other runs the frontend.
+
+### 1. Open the project folder
+
+Open PowerShell, then run this command:
+
+```powershell
+cd "C:\ALL DEPLOYABLE PROJ\project_chat_application-master\project_chat_application-master"
+```
+
+### 2. Start the backend
+
+In the first PowerShell terminal, run these commands one at a time:
 
 ```powershell
 cd server
-npm install
-npm start
+npm.cmd install
+npm.cmd start
 ```
 
-In a second terminal, install and start the frontend:
+Leave this terminal running. When it shows `Server has started.`, the backend is available at `http://localhost:5000`.
+
+### 3. Start the frontend
+
+Open a **second** PowerShell terminal and run:
 
 ```powershell
-cd client
-npm install
-npm start
+cd "C:\ALL DEPLOYABLE PROJ\project_chat_application-master\project_chat_application-master\client"
+npm.cmd install
+npm.cmd start
 ```
 
-Open http://localhost:3000 in your browser.
+Wait until the browser opens automatically. If it does not, open this address yourself:
 
-> On Windows, if PowerShell blocks `npm`, use `npm.cmd` in place of `npm`.
+```text
+http://localhost:3000
+```
+
+### 4. Use the app
+
+Enter your name and a room name, then press **Enter** or select **Enter room**. Open another browser tab or window and join the same room with a different name to test real-time messaging.
+
+### Stop the app
+
+In each PowerShell terminal, press `Ctrl + C` to stop the running server.
 
 ## Configuration
 
