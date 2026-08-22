@@ -9,7 +9,23 @@ import Input from '../Input/Input';
 
 import './Chat.css';
 
-const ENDPOINT = process.env.REACT_APP_SERVER_URL || 'http://localhost:5000';
+// Where to find the Socket.IO server. Order of precedence:
+//   1. REACT_APP_SERVER_URL, if set at BUILD time (Create React App inlines it into the
+//      bundle during `npm run build` — it is not read at runtime, so changing it on the
+//      host always requires a fresh deploy).
+//   2. localhost, but ONLY when the page is actually being served from localhost.
+//   3. the deployed Render backend.
+//
+// That middle condition matters. The old code fell back to localhost:5000 unconditionally,
+// so a production build with no env var set would tell every visitor's browser to connect
+// to port 5000 on their own machine — ERR_CONNECTION_REFUSED, an empty room, and no clue
+// why. Keying the fallback on the current hostname means a deployed site can never point
+// at localhost, whether or not anyone remembered to configure the variable.
+const isLocalDev = typeof window !== 'undefined'
+  && ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+
+const ENDPOINT = process.env.REACT_APP_SERVER_URL
+  || (isLocalDev ? 'http://localhost:5000' : 'https://roomly-chat-server.onrender.com');
 
 let socket;
 
