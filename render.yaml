@@ -1,0 +1,28 @@
+# Render Blueprint for the Socket.IO backend.
+#
+# In Render: New > Blueprint > pick the roomly_chat repo. Render reads this file and
+# creates the service automatically, so there is nothing to fill in by hand.
+#
+# Why Render and not Netlify for this half: a Socket.IO server needs a process that stays
+# alive holding open WebSocket connections. Netlify Functions are torn down after each
+# request, so they fundamentally cannot host this. The frontend is static and deploys to
+# Netlify via netlify.toml; only this part needs a real long-running server.
+#
+# NOTE: a Blueprint reads this file from whichever branch you select when you create it,
+# so pick the deploy-setup branch in the Render UI. After you merge to main, change the
+# branch in Render under Settings > Build & Deploy.
+services:
+  - type: web
+    name: roomly-chat-server
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    # server/router.js already answers GET / with a 200, so it doubles as the health check.
+    healthCheckPath: /
+    envVars:
+      # index.js reads process.env.PORT and falls back to 5000 for local dev. Render
+      # injects its own PORT at runtime, so do not hardcode one here.
+      - key: NODE_VERSION
+        value: 20.11.1

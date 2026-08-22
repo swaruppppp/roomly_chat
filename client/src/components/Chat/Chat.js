@@ -27,19 +27,45 @@ const Chat = ({ location, theme, onToggleTheme }) => {
     setRoom(nextRoom || '');
     setName(nextName || '');
 
-    socket.emit('join', { name: nextName, room: nextRoom }, (error) => {
-      if (error) alert(error);
-    });
+    let hasJoinedOnce = false;
 
-    return () => socket.disconnect();
+    // Emit 'join' on connect rather than once at mount. socket.io fires 'connect' on the
+    // first connection AND on every automatic reconnection, and that second case is the
+    // one that matters: the server stores its user list in memory, so if it restarts (free
+    // hosting tiers sleep when idle) or we drop off the network long enough to time out,
+    // our entry is gone. Re-announcing puts us back in the room; without it the server no
+    // longer knows what room we are in and our messages silently go nowhere.
+    const joinRoom = () => {
+      socket.emit('join', { name: nextName, room: nextRoom }, (error) => {
+        // Only surface an error on the initial attempt — a failed re-join after a blip
+        // should not throw a modal in the user's face mid-conversation.
+        if (error && !hasJoinedOnce) alert(error);
+        else if (error) console.warn('Re-join after reconnect failed:', error);
+        hasJoinedOnce = true;
+      });
+    };
+
+    socket.on('connect', joinRoom);
+
+    return () => {
+      socket.off('connect', joinRoom);
+      socket.disconnect();
+    };
   }, [location.search]);
 
   useEffect(() => {
-    socket.on('message', (nextMessage) => {
+    const onMessage = (nextMessage) => {
       setMessages((currentMessages) => [...currentMessages, nextMessage]);
-    });
+    };
+    const onRoomData = ({ users: roomUsers }) => setUsers(roomUsers);
 
-    socket.on('roomData', ({ users: roomUsers }) => setUsers(roomUsers));
+    socket.on('message', onMessage);
+    socket.on('roomData', onRoomData);
+
+    return () => {
+      socket.off('message', onMessage);
+      socket.off('roomData', onRoomData);
+    };
   }, []);
 
   const sendMessage = (event) => {

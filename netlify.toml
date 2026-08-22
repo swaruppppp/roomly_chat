@@ -1,0 +1,36 @@
+# Netlify configuration for the React frontend.
+#
+# IMPORTANT: Netlify hosts the frontend ONLY. It cannot host the Socket.IO server in
+# server/ — that needs a process which stays alive holding open WebSocket connections,
+# and Netlify Functions are torn down after each request. The server deploys to Render
+# via render.yaml; the two halves are joined by REACT_APP_SERVER_URL below.
+
+[build]
+  # The React app lives in client/, not the repo root, so point Netlify at it.
+  base = "client"
+  command = "npm run build"
+  # Resolved relative to `base`, i.e. client/build.
+  publish = "build"
+
+[build.environment]
+  # react-scripts 3.1.1 predates OpenSSL 3. package.json already passes
+  # --openssl-legacy-provider to work around it, but pinning Node keeps builds
+  # reproducible instead of drifting with Netlify's default image.
+  NODE_VERSION = "20.11.1"
+
+  # Set REACT_APP_SERVER_URL in the Netlify UI, NOT here:
+  #   Site configuration > Environment variables > Add a variable
+  #   Key:   REACT_APP_SERVER_URL
+  #   Value: https://roomly-chat-server.onrender.com   (no trailing slash)
+  # Keeping it in the UI means you can repoint the frontend at a different backend by
+  # redeploying, without a code change. Create React App inlines REACT_APP_* at BUILD
+  # time, so a value change requires a fresh deploy to take effect.
+
+# SPA fallback. App.js uses BrowserRouter, so /chat exists only in client-side JS —
+# there is no /chat/index.html on disk. Without this rule, opening or refreshing
+# /chat?name=x&room=y returns Netlify's 404 page. Netlify checks for a real file first,
+# so this does not shadow /static/* assets.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
