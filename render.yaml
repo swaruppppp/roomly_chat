@@ -3,6 +3,13 @@
 # In Render: New > Blueprint > pick the roomly_chat repo. Render reads this file and
 # creates the service automatically, so there is nothing to fill in by hand.
 #
+# HEADS UP: deploying this file as a Blueprint requires a payment method on Render, even
+# when every service in it is on the free plan ("Your Blueprint services require payment
+# information on file"). If you do not want to add a card, ignore this file and create the
+# service by hand instead — New > Web Service — using exactly the values below. That path
+# supports the free instance type with no card. Verified against the Render dashboard on
+# 2026-08-23; check their current docs if this has changed.
+#
 # Why Render and not Netlify for this half: a Socket.IO server needs a process that stays
 # alive holding open WebSocket connections. Netlify Functions are torn down after each
 # request, so they fundamentally cannot host this. The frontend is static and deploys to
