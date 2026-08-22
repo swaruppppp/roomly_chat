@@ -1,121 +1,125 @@
 # Roomly — Realtime Chat Application
 
-A real-time chat application built with React, Node.js, Express, and Socket.IO. Users join a named room and exchange messages instantly with everyone else in that room.
+**Live: https://roomly011.netlify.app**
 
-## How it is put together
+A real-time chat application built with React, Node.js, Express, and Socket.IO. Enter a display name and a room name, and you are talking to everyone else in that room instantly.
 
-The project is two separate programs that must both be running:
+It is deployed and running, so there is nothing to install to use it — open the link. The local setup further down is only needed if you want to modify the code.
+
+## Try it
+
+Open the link, pick a name and a room name, and send the same room name to a friend. You will see each other in the participants list and messages arrive immediately, on different devices and different networks.
+
+**The first load after a quiet period takes up to a minute.** The backend runs on Render's free tier, which puts the server to sleep after roughly 15 minutes of inactivity and has to wake it on the next request. During that wait the room shows "0 online" and looks broken. It isn't — give it a moment and it connects on its own.
+
+## Features
+
+Join any room by name, exchange messages in real time, see who else is currently in the room, get notified when people join or leave, and switch between light and dark themes.
+
+## How it works
+
+The project is two programs, deployed to two different places:
 
 ```text
-client/  React frontend  — static files, runs in the browser (dev: http://localhost:3000)
-server/  Express + Socket.IO backend — holds the live connections (dev: http://localhost:5000)
+client/  React frontend  — static files  → Netlify
+server/  Express + Socket.IO backend     → Render
 ```
 
-The frontend decides which backend to talk to through a single environment variable, `REACT_APP_SERVER_URL`. Everything about who-can-chat-with-whom follows from that one value, which is worth understanding before you deploy — see the next section.
+The split is not arbitrary. A Socket.IO server needs a process that stays alive holding open WebSocket connections. Netlify, Vercel, and serverless platforms generally tear functions down after each request, so they **cannot** host `server/` under any configuration. The frontend is just static files, which is exactly what Netlify is built for.
 
-## Can two people on different computers chat with each other?
+The frontend finds the backend through `client/src/components/Chat/Chat.js`, which resolves the endpoint in this order: `REACT_APP_SERVER_URL` if it was set at build time, otherwise `http://localhost:5000` but only when the page is genuinely being served from localhost, otherwise the deployed Render URL. That middle condition exists because of a real bug — see the note in `Chat.js` — where a production build with no environment variable told every visitor's browser to connect to port 5000 on *their own machine*, producing `ERR_CONNECTION_REFUSED`, an empty room, and no clue why.
 
-Not if you both just run the project locally. This trips up almost everyone, and the reason is worth knowing.
+### Why running it locally isn't enough to chat with someone
 
-When you run `npm start` in `server/`, you get *your own* Socket.IO server on *your own* machine, and the list of who is in which room lives in an ordinary in-memory array inside that one process (`server/users.js`). Your friend running the same commands gets a completely separate server with a completely separate list. Since `REACT_APP_SERVER_URL` defaults to `http://localhost:5000` — which means "the server on this machine" — your browser talks to your server and theirs talks to theirs.
+Worth understanding, because it explains why this needed deploying at all.
 
-The confusing part is that it looks like it is working. You both type room `general`, you both get "welcome to room general", and you each see a room with one person in it. Two separate rooms that happen to share a name. Messages never cross.
+Run `npm start` in `server/` and you get *your own* Socket.IO server on *your own* machine, with the list of who is in which room held in an ordinary in-memory array inside that single process (`server/users.js`). A friend running the same commands gets a completely separate server with a completely separate list. Both browsers default to localhost, so each talks only to its own machine.
 
-To actually chat, both browsers must point at **one shared server**. Three ways to arrange that:
+The deceptive part is that it looks like it works. You both type room `general`, you both get "welcome to room general", and you each see a room containing one person. Two separate rooms that happen to share a name; messages never cross. Chatting requires both browsers to point at **one shared server**, which is what the deployment provides.
 
-**Same Wi-Fi, one person hosts.** The host runs the server and shares their LAN IP (`ipconfig` on Windows). Everyone else sets `REACT_APP_SERVER_URL=http://192.168.1.42:5000` using the host's real IP. The host must also allow inbound TCP port 5000 through Windows Firewall. Takes two minutes; stops working when the host closes their laptop.
+If you ever need that without deploying, either put both machines on the same Wi-Fi and have everyone set `REACT_APP_SERVER_URL` to the host's LAN IP (`ipconfig` on Windows, plus an inbound firewall rule for TCP 5000), or expose a local server publicly with `cloudflared tunnel --url http://localhost:5000`.
 
-**A tunnel, for a quick demo across the internet.** Run the server locally, then `cloudflared tunnel --url http://localhost:5000` (or `ngrok http 5000`) and use the public HTTPS URL it prints as `REACT_APP_SERVER_URL`. Still depends on your machine staying awake.
+## Behaviour to expect
 
-**Deploy it.** One always-on server, one public frontend URL, anyone can join. Covered below.
+**Messages are never stored.** The server forwards each message to whoever is connected at that instant and keeps no copy; there is no message array anywhere in the codebase. History exists only as React state in each browser, so refreshing the page clears *your* view of the conversation while everyone else keeps theirs. Someone joining late sees nothing that came before. There is no shared transcript — just one independent copy per browser.
 
-## Requirements
+**Room names are case-insensitive.** The server applies `room.trim().toLowerCase()`, so `General`, `general`, and ` GENERAL ` are all the same room. The header displays whatever you typed, which can make one room look like several.
 
-- Node.js 18 or later
-- npm
+**Display names must be unique within a room.** The second person to use a name in the same room is rejected with "Username is taken." Different rooms can reuse names freely.
 
-## Run locally on Windows
-
-You need **two PowerShell terminals** open at the same time: one for the backend, one for the frontend.
-
-### 1. Start the backend
-
-```powershell
-cd "C:\ALL DEPLOYABLE PROJ\project_chat_application-master\project_chat_application-master\server"
-npm.cmd install
-npm.cmd start
-```
-
-Leave this running. When it prints `Server has started.`, the backend is live on `http://localhost:5000`.
-
-### 2. Start the frontend
-
-In a **second** terminal:
-
-```powershell
-cd "C:\ALL DEPLOYABLE PROJ\project_chat_application-master\project_chat_application-master\client"
-npm.cmd install
-npm.cmd start
-```
-
-A browser should open at `http://localhost:3000` automatically. If not, open it yourself.
-
-### 3. Use the app
-
-Enter a name and a room name, then select **Enter room**. To test real-time messaging, open a second browser tab, join the *same* room with a *different* name, and send a message. Both tabs share one server, so this works — unlike two people on two machines.
-
-Press `Ctrl + C` in each terminal to stop.
-
-## Deployment
-
-The two halves deploy to two different places, and the split is not arbitrary. A Socket.IO server needs a process that stays alive holding open WebSocket connections. Netlify (and Vercel, and any serverless platform) tears functions down after each request, so it **cannot** host `server/` no matter how it is configured. The frontend, being static files, is exactly what Netlify is good at.
-
-So: **backend on Render, frontend on Netlify.** Deploy the backend first, because the frontend needs its URL.
-
-### Step 1 — Backend on Render
-
-1. Push your code to GitHub.
-2. Go to [dashboard.render.com](https://dashboard.render.com) and choose **New → Blueprint**.
-3. Select the `roomly_chat` repository. Render reads `render.yaml` from the repo root and configures the service itself — root directory `server`, `npm install`, `npm start`, health check on `/`. Nothing to fill in by hand.
-4. Click **Apply** and wait for the first deploy.
-5. Copy the service URL, something like `https://roomly-chat-server.onrender.com`. Open it in a browser: you should see `{"response":"Server is up and running."}`. If you see that, the backend is good.
-
-Do not set `PORT` yourself. Render injects it, and `server/index.js` already reads `process.env.PORT` with a fallback to 5000 for local development.
-
-### Step 2 — Frontend on Netlify
-
-1. In Netlify, **Add new site → Import an existing project**, and pick the same repository.
-2. Leave the build settings alone. `netlify.toml` in the repo root already sets the base directory to `client`, the build command, the publish directory, and the SPA redirect.
-3. Before the first deploy finishes, add the environment variable under **Site configuration → Environment variables**:
-
-   | Key | Value |
-   | --- | --- |
-   | `REACT_APP_SERVER_URL` | `https://roomly-chat-server.onrender.com` |
-
-   Use your real Render URL, with **no trailing slash**.
-4. Trigger a redeploy so the variable is picked up.
-
-That last point matters more than it sounds. Create React App inlines `REACT_APP_*` variables into the JavaScript bundle at **build** time, not at run time. If you add or change the variable without rebuilding, the deployed site keeps whatever value it was built with — usually `localhost:5000`, which fails silently for every visitor. Any time you change it, redeploy.
-
-### Step 3 — Verify
-
-Open your Netlify URL, join a room, and have someone on a different network join the same room. Also refresh the page while on `/chat` — if that returns a 404, the redirect rule in `netlify.toml` is not being applied.
-
-The first message after a period of inactivity may take up to a minute. That is Render's free tier waking the server from sleep, not a bug.
-
-## Configuration
-
-`REACT_APP_SERVER_URL` is the only setting. See `client/.env.example` for the options. For local development, copy it to `client/.env.local` (gitignored) and edit as needed. Restart the dev server after any change.
+**There are no passwords.** Anyone who knows a room name can enter it. The name is the only access control, so treat it like a shared secret if you want privacy.
 
 ## Known limitations
 
-Room membership lives in a plain in-memory array, which has two consequences worth knowing before you rely on this.
+Room membership lives in a plain in-memory array, with two consequences.
 
-Anything in memory is lost when the process restarts. On Render's free tier the instance sleeps after roughly 15 minutes of inactivity, so the roster is wiped regularly. The client handles this: it re-sends `join` on every reconnect rather than only once at page load, so users are put back into their room automatically. The server also refuses to act on a message from a socket it does not recognise instead of crashing — without that guard, one such message would take down the whole process and drop every other room with it.
+Anything in memory is lost when the process restarts, and on Render's free tier the instance sleeps regularly, so the roster is wiped often. The client handles this by re-sending `join` on every socket reconnect rather than only once at page load, so users are placed back in their room automatically. The server also refuses to act on a message from a socket it does not recognise instead of dereferencing it — without that guard a single such message threw an uncaught `TypeError` and killed the whole process, dropping every other room along with it.
 
-The same design means the app cannot be scaled to more than one server instance. Two instances would each have their own user list, and users on different instances would not see each other — the same problem as two people running it locally, one level up. Fixing that properly means moving shared state out of the process, using `socket.io-redis` as the adapter with a Redis instance behind it.
+The same design prevents scaling beyond one server instance. Two instances would each keep their own user list and users on different instances would not see one another — the same problem as two people running it locally, one level up. Fixing it properly means moving shared state out of the process, using `socket.io-redis` as the adapter with a Redis instance behind it.
 
-Messages are also never stored. History exists only in each browser tab for the life of that tab; refreshing clears it.
+Note also that `socket.io` v2 defaults to `origins: '*:*'`, which is what permits the cross-domain Netlify-to-Render connection. Upgrading to v3 or v4 flips that default to blocking cross-origin requests and requires passing an explicit `cors` option.
+
+## Local development
+
+Only needed to work on the code.
+
+Requires Node.js 18 or later and npm. You need **two terminals**, one per half. No configuration is necessary — the endpoint logic detects localhost automatically.
+
+First terminal, backend:
+
+```powershell
+cd server
+npm.cmd install
+npm.cmd start
+```
+
+Leave it running; it prints `Server has started.` and listens on `http://localhost:5000`.
+
+Second terminal, frontend:
+
+```powershell
+cd client
+npm.cmd install
+npm.cmd start
+```
+
+A browser opens at `http://localhost:3000`. To test messaging, open a second tab and join the *same* room with a *different* name — both tabs share the one local server, so this works, unlike two people on two machines.
+
+`Ctrl + C` in each terminal to stop.
+
+## Deploying your own copy
+
+Deploy the backend first; the frontend needs its URL.
+
+### Backend on Render
+
+Go to [dashboard.render.com](https://dashboard.render.com) → **New → Web Service** → connect the repository, then set root directory `server`, build command `npm install`, start command `npm start`, and instance type **Free**. Optionally set health check path `/` and a `NODE_VERSION` of `20.11.1`. Do not set `PORT` — Render injects it and `server/index.js` already reads `process.env.PORT` with a fallback to 5000.
+
+There is a `render.yaml` blueprint in the repo root with these exact values, but be aware that **deploying it as a Blueprint requires a payment method on file even when every service is on the free plan.** Creating the service manually as above reaches the free tier with no card.
+
+When it deploys, open the service URL. You should see `{"response":"Server is up and running."}` before going any further; a dead backend shows up on the frontend as a chat window that silently does nothing.
+
+### Frontend on Netlify
+
+**Add new site → Import an existing project**, pick the repository, and **leave every build setting blank, including Base directory.** `netlify.toml` in the repo root supplies the base directory, build command, publish directory, Node version, and the SPA redirect that stops `/chat` from 404ing on refresh.
+
+Leaving Base directory empty is deliberate: Netlify only reads the root `netlify.toml` when no base is set in the UI. Typing `client` there makes it look for `client/netlify.toml`, find nothing, and silently drop the redirect.
+
+Then add the environment variable under **Site configuration → Environment variables**:
+
+| Key | Value |
+| --- | --- |
+| `REACT_APP_SERVER_URL` | your Render URL, with **no trailing slash** |
+
+And trigger a fresh deploy so it is picked up. Create React App inlines `REACT_APP_*` variables into the JavaScript bundle at **build** time, not run time — environment variables only affect builds that run *after* they are created, so adding one without rebuilding leaves the deployed site running whatever it was originally built with.
+
+### Verify
+
+Open the site in a private window (a normal one serves you the cached bundle and you will debug a problem you already fixed). Join a room and confirm the grey `welcome to room ...` line appears — that message is generated server-side and pushed back over the socket, so seeing it proves the connection end to end. Then refresh while on `/chat` to check the redirect, and have someone on a different network join the same room.
+
+## Configuration
+
+`REACT_APP_SERVER_URL` is the only setting, and it is optional in both environments now that the endpoint falls back sensibly. See `client/.env.example` for the possible values. For local development, copy it to `client/.env.local` (gitignored). Restart the dev server, or redeploy in production, after any change.
 
 ## Production build
 
@@ -124,4 +128,4 @@ cd client
 npm run build
 ```
 
-Output goes to `client/build`. Note that `react-scripts` 3.1.1 predates OpenSSL 3, so the npm scripts pass `--openssl-legacy-provider` to keep it working on modern Node. `netlify.toml` pins `NODE_VERSION` for the same reason.
+Output goes to `client/build`. `react-scripts` 3.1.1 predates OpenSSL 3, so the npm scripts pass `--openssl-legacy-provider` to keep it working on modern Node, and `netlify.toml` pins `NODE_VERSION` for the same reason.
