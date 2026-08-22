@@ -1,20 +1,65 @@
 # Realtime Chat Application
 
-### [Live Site](https://realtime-chat-application.netlify.com)
+A simple real-time chat application built with React, Node.js, Express, and Socket.IO. Users can join a room and exchange messages instantly with everyone in that room.
 
-### [🌟 Become a top 1% Next.js developer in only one course](https://jsmastery.pro/next15)
-### [🚀 Land your dream programming job in 6 months](https://jsmastery.pro/masterclass)
+## Features
 
-![Chat Application](https://i.ytimg.com/vi/ZwFA3YMfkoc/maxresdefault.jpg)
+- Join a chat room with a display name
+- Send and receive messages in real time
+- See the people currently in the room
+- Receive join and leave notifications
 
-## Introduction
-This is a code repository for the corresponding video tutorial. 
+## Project structure
 
-In this video, we will create a full Realtime Chat Application. We're going to use  React on the front end, with NodeJS + Socket.io web socket library on the back end. 
+```text
+client/  React frontend (runs on http://localhost:3000)
+server/  Express and Socket.IO backend (runs on http://localhost:5000)
+```
 
-By the end of this video, you will have a strong understanding of how to send and receive messages using web sockets and Socket.io to make any real-time application.
+## Requirements
 
-## Launch your development career with project-based coaching - https://www.jsmastery.pro
+- Node.js 18 or later
+- npm
 
-Setup:
-- run ```npm i && npm start``` for both client and server side to start the development server
+## Run locally
+
+Install and start the backend in one terminal:
+
+```powershell
+cd server
+npm install
+npm start
+```
+
+In a second terminal, install and start the frontend:
+
+```powershell
+cd client
+npm install
+npm start
+```
+
+Open http://localhost:3000 in your browser.
+
+> On Windows, if PowerShell blocks `npm`, use `npm.cmd` in place of `npm`.
+
+## Configuration
+
+The frontend connects to `http://localhost:5000` by default. To use a different backend URL, create `client/.env.local` with:
+
+```env
+REACT_APP_SERVER_URL=https://your-server.example.com
+```
+
+Restart the frontend after changing this value.
+
+## Production build
+
+Create an optimized frontend build with:
+
+```powershell
+cd client
+npm run build
+```
+
+The generated files are placed in `client/build`.
