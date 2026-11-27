@@ -1,10 +1,10 @@
-.infoBar { min-height: 88px; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf0f5; }
+.infoBar { min-height: 78px; padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ecece7; }
 .roomIdentity, .headerActions { display: flex; align-items: center; gap: 12px; }
-.roomAvatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #e9efff; color: #3457d5; font-size: 22px; font-weight: 800; }
-.eyebrow { margin: 0 0 3px; color: #8491a6; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.roomIdentity h1 { margin: 0; color: #172033; font-size: 18px; font-weight: 750; text-transform: capitalize; }
-.memberCount { display: inline-flex; align-items: center; gap: 7px; color: #67748a; font-size: 13px; font-weight: 600; }
-.presenceDot { width: 8px; height: 8px; border-radius: 50%; background: #29c184; box-shadow: 0 0 0 3px #e5f8ef; }
-.leaveButton { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: #7d899c; background: #f5f7fa; font-size: 26px; line-height: 1; text-decoration: none; transition: 150ms ease; }
-.leaveButton:hover { color: #e14e5f; background: #fff0f2; }
-@media (max-width: 480px) { .infoBar { padding: 15px 18px; } .memberCount { display: none; } }
+.roomAvatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: #eeefe9; color: #505548; font-size: 20px; font-weight: 700; }
+.eyebrow { margin: 0 0 3px; color: #85887e; font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.roomIdentity h1 { margin: 0; color: #252823; font-size: 17px; font-weight: 600; text-transform: capitalize; }
+.memberCount { display: inline-flex; align-items: center; gap: 7px; color: #777b70; font-size: 12px; font-weight: 500; }
+.presenceDot { width: 7px; height: 7px; border-radius: 50%; background: #71836a; }
+.leaveButton { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: #777b70; background: #f2f2ee; font-size: 24px; line-height: 1; text-decoration: none; transition: 150ms ease; }
+.leaveButton:hover { color: #934e49; background: #f6ecea; }
+@media (max-width: 480px) { .infoBar { padding: 14px 16px; } .memberCount { display: none; } }

@@ -1,10 +1,38 @@
-[data-theme='dark'] { color-scheme: dark; }
-[data-theme='dark'] .joinPage { background: radial-gradient(circle at 15% 20%, #26325a 0, transparent 32%), radial-gradient(circle at 85% 80%, #173b3d 0, transparent 28%), #101521; }
-[data-theme='dark'] .joinCard { border-color: #29344a; background: rgba(23, 30, 45, 0.94); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35); }
-[data-theme='dark'] .brandName, [data-theme='dark'] .joinSubtitle, [data-theme='dark'] .joinNote { color: #aab6c9; } [data-theme='dark'] .joinCard h1 { color: #f4f7ff; } [data-theme='dark'] .joinFields label { color: #d4dbea; }
-[data-theme='dark'] .joinFields input, [data-theme='dark'] .messageInput { border-color: #303b52; color: #eef3fc; background: #171f2e; } [data-theme='dark'] .joinFields input:focus, [data-theme='dark'] .messageInput:focus { border-color: #8298ff; background: #1b2537; box-shadow: 0 0 0 4px #29365d; }
-[data-theme='dark'] .chatPage { background: #0f1420; } [data-theme='dark'] .chatShell { border-color: #293449; background: #161e2d; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28); } [data-theme='dark'] .conversationPanel, [data-theme='dark'] .messageForm { background: #161e2d; }
-[data-theme='dark'] .infoBar, [data-theme='dark'] .messageForm { border-color: #293449; } [data-theme='dark'] .messages { background: linear-gradient(180deg, #141c2a 0%, #121926 100%); } [data-theme='dark'] .roomIdentity h1, [data-theme='dark'] .membersHeader h2 { color: #f1f4fb; }
-[data-theme='dark'] .roomAvatar { color: #aabaff; background: #27345e; } [data-theme='dark'] .eyebrow, [data-theme='dark'] .memberCount, [data-theme='dark'] .senderName, [data-theme='dark'] .membersHeader > p:last-child { color: #9ba9c0; } [data-theme='dark'] .leaveButton { color: #b0bbcc; background: #202a3d; }
-[data-theme='dark'] .membersPanel { border-color: #293449; background: #131b29; } [data-theme='dark'] .memberItem:hover { background: #1c2739; } [data-theme='dark'] .memberAvatar { color: #b5c2ff; background: #27345e; } [data-theme='dark'] .memberName { color: #d2d9e7; } [data-theme='dark'] .membersTip { color: #aab6c8; background: #1d2738; }
-[data-theme='dark'] .messageBox { color: #d9e1ee; background: #273247; } [data-theme='dark'] .systemMessage { border-color: #303b51; color: #a7b3c6; background: #1a2333; } [data-theme='dark'] .systemMessage span { color: #aebaff; }
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root { font-family: 'DM Sans', sans-serif; color: #252823; background: #f5f5f2; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; margin: 0; }
+body { min-width: 320px; }
+button, input { font: inherit; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+[data-theme='dark'] { color-scheme: dark; color: #e7e8e2; background: #171916; }
+[data-theme='dark'] .joinPage { background: #171916; }
+[data-theme='dark'] .joinCard { border-color: #343731; background: #20221e; box-shadow: 0 18px 56px rgba(0,0,0,.22); }
+[data-theme='dark'] .brandName, [data-theme='dark'] .joinSubtitle, [data-theme='dark'] .joinNote { color: #a4a79e; }
+[data-theme='dark'] .joinCard h1 { color: #f0f1eb; }
+[data-theme='dark'] .joinFields label { color: #d3d5cc; }
+[data-theme='dark'] .joinFields input, [data-theme='dark'] .messageInput { border-color: #3c4038; color: #eeefe9; background: #191b18; }
+[data-theme='dark'] .joinFields input:focus, [data-theme='dark'] .messageInput:focus { border-color: #a3a888; background: #1b1d19; box-shadow: 0 0 0 3px rgba(163,168,136,.15); }
+[data-theme='dark'] .joinButton, [data-theme='dark'] .sendButton { color: #20221d; background: #c6c9ad; box-shadow: none; }
+[data-theme='dark'] .joinButton:hover:not(:disabled), [data-theme='dark'] .sendButton:hover:not(:disabled) { background: #d7dac1; }
+[data-theme='dark'] .chatPage { background: #171916; }
+[data-theme='dark'] .chatShell { border-color: #343731; background: #20221e; box-shadow: 0 18px 56px rgba(0,0,0,.2); }
+[data-theme='dark'] .conversationPanel, [data-theme='dark'] .messageForm { background: #20221e; }
+[data-theme='dark'] .infoBar, [data-theme='dark'] .messageForm, [data-theme='dark'] .membersPanel { border-color: #343731; }
+[data-theme='dark'] .messages { background: #1d1f1b; }
+[data-theme='dark'] .roomIdentity h1, [data-theme='dark'] .membersHeader h2 { color: #eeefe9; }
+[data-theme='dark'] .roomAvatar, [data-theme='dark'] .memberAvatar, [data-theme='dark'] .messageAvatar { color: #d0d3b8; background: #35382f; }
+[data-theme='dark'] .eyebrow, [data-theme='dark'] .memberCount, [data-theme='dark'] .senderName, [data-theme='dark'] .membersHeader > p:last-child { color: #a4a79e; }
+[data-theme='dark'] .leaveButton { color: #b8bbb1; background: #2b2e28; }
+[data-theme='dark'] .membersPanel { background: #1b1d19; }
+[data-theme='dark'] .memberItem:hover { background: #292c26; }
+[data-theme='dark'] .memberName { color: #d4d6cd; }
+[data-theme='dark'] .membersTip { color: #c0c2b8; background: #292c26; }
+[data-theme='dark'] .messageBox { color: #dfe0d8; background: #343731; }
+[data-theme='dark'] .messageOwn .messageBox { color: #20221d; background: #c6c9ad; box-shadow: none; }
+[data-theme='dark'] .systemMessage { border-color: #3a3d36; color: #b7b9b0; background: #242621; }
+[data-theme='dark'] .systemMessage span { color: #c6c9ad; }
+[data-theme='dark'] .themeToggle { border-color: #3c4038; color: #e0e1d9; background: #252722; }
+[data-theme='dark'] .themeToggle:hover { background: #30332c; }

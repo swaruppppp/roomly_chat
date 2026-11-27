@@ -1,9 +1,9 @@
-.messageForm { padding: 16px 20px 20px; display: flex; gap: 10px; border-top: 1px solid #edf0f5; background: #fff; }
-.messageInput { min-width: 0; flex: 1; height: 50px; padding: 0 17px; border: 1px solid #e3e9f1; border-radius: 14px; color: #1f2a3d; background: #f8fafc; font: inherit; transition: border-color 150ms ease, box-shadow 150ms ease; }
-.messageInput::placeholder { color: #9aa5b6; }
-.messageInput:focus { border-color: #7690ef; background: #fff; box-shadow: 0 0 0 4px #eef1ff; outline: 0; }
-.sendButton { min-width: 106px; border: 0; border-radius: 14px; color: #fff; background: #405ed7; font: inherit; font-weight: 700; cursor: pointer; transition: transform 150ms ease, background 150ms ease; }
-.sendButton span + span { margin-left: 8px; font-size: 18px; }
-.sendButton:hover:not(:disabled) { background: #324ec6; transform: translateY(-1px); }
-.sendButton:disabled { cursor: not-allowed; opacity: 0.45; }
-@media (max-width: 480px) { .messageForm { padding: 12px 14px 16px; } .sendButton { min-width: 50px; } .sendButton span:first-child { display: none; } .sendButton span + span { margin: 0; } }
+.messageForm { padding: 14px 18px 18px; display: flex; gap: 9px; border-top: 1px solid #ecece7; background: #fff; }
+.messageInput { min-width: 0; flex: 1; height: 46px; padding: 0 14px; border: 1px solid #e1e2dc; border-radius: 9px; color: #252823; background: #fafaf8; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.messageInput::placeholder { color: #999c92; }
+.messageInput:focus { border-color: #858a70; background: #fff; box-shadow: 0 0 0 3px rgba(133,138,112,.13); outline: 0; }
+.sendButton { min-width: 92px; border: 0; border-radius: 9px; color: #fff; background: #34382f; font-weight: 600; cursor: pointer; transition: background 150ms ease; }
+.sendButton span + span { margin-left: 8px; font-size: 17px; }
+.sendButton:hover:not(:disabled) { background: #4b5043; }
+.sendButton:disabled { cursor: not-allowed; opacity: .42; }
+@media (max-width: 480px) { .messageForm { padding: 11px 13px 14px; } .sendButton { min-width: 48px; } .sendButton span:first-child { display: none; } .sendButton span + span { margin: 0; } }

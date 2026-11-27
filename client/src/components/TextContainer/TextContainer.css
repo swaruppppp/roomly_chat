@@ -1,3 +1,14 @@
-.membersPanel { padding: 31px 24px 24px; display: flex; flex-direction: column; border-left: 1px solid #edf0f5; background: #fafbfe; }.membersHeader .eyebrow { margin-bottom: 7px; }.membersHeader h2 { margin: 0; color: #1b263a; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; letter-spacing: -0.035em; }.membersHeader > p:last-child { margin: 8px 0 24px; color: #8894a8; font-size: 13px; line-height: 1.5; text-transform: capitalize; }
-.memberList { display: grid; gap: 8px; }.memberItem { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; }.memberItem:hover { background: #f0f3fa; }.memberAvatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: #596cb1; background: #e9edfb; font-size: 12px; font-weight: 800; }.memberName { min-width: 0; flex: 1; overflow: hidden; color: #4b5870; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }.memberOnline { width: 8px; height: 8px; border-radius: 50%; background: #2ac483; }.emptyMembers { margin: 0; color: #99a3b3; font-size: 13px; }.membersTip { margin-top: auto; padding: 14px; border-radius: 14px; color: #68758b; background: #eff3fa; font-size: 12px; line-height: 1.5; }.membersTip span { margin-right: 5px; color: #536fd8; }
+.membersPanel { padding: 27px 20px 20px; display: flex; flex-direction: column; border-left: 1px solid #ecece7; background: #f9f9f6; }
+.membersHeader .eyebrow { margin-bottom: 7px; }
+.membersHeader h2 { margin: 0; color: #252823; font-size: 18px; font-weight: 600; letter-spacing: -.025em; }
+.membersHeader > p:last-child { margin: 8px 0 22px; color: #85887e; font-size: 12px; line-height: 1.5; text-transform: capitalize; }
+.memberList { display: grid; gap: 5px; }
+.memberItem { display: flex; align-items: center; gap: 9px; padding: 7px; border-radius: 8px; }
+.memberItem:hover { background: #eeefe9; }
+.memberAvatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: #5b6051; background: #e9eae3; font-size: 11px; font-weight: 700; }
+.memberName { min-width: 0; flex: 1; overflow: hidden; color: #484b43; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.memberOnline { width: 7px; height: 7px; border-radius: 50%; background: #71836a; }
+.emptyMembers { margin: 0; color: #92958b; font-size: 12px; }
+.membersTip { margin-top: auto; padding: 12px; border-radius: 8px; color: #73776b; background: #eeefe9; font-size: 11px; line-height: 1.5; }
+.membersTip span { margin-right: 5px; color: #626754; }
 @media (max-width: 760px) { .membersPanel { display: none; } }

@@ -1,6 +1,14 @@
-.messageContainer { display: flex; align-items: flex-end; gap: 9px; max-width: 76%; }.messageOwn { margin-left: auto; flex-direction: row-reverse; }.messageOther { margin-right: auto; }
-.messageContent { min-width: 0; }.senderName { margin: 0 0 5px; color: #8793a6; font-size: 12px; font-weight: 600; }.messageOwn .senderName { text-align: right; }
-.messageAvatar { display: grid; flex: 0 0 auto; place-items: center; width: 30px; height: 30px; border-radius: 10px; color: #5264a7; background: #e9edfb; font-size: 12px; font-weight: 800; }
-.messageBox { padding: 11px 14px; border-radius: 16px 16px 16px 4px; color: #344158; background: #edf1f6; line-height: 1.45; }.messageOwn .messageBox { border-radius: 16px 16px 4px 16px; color: #fff; background: #465fce; box-shadow: 0 5px 14px rgba(70, 95, 206, 0.18); }.messageBox p { margin: 0; overflow-wrap: anywhere; }.messageBox img { vertical-align: middle; }
-.systemMessage { width: fit-content; max-width: 100%; margin: 20px auto; padding: 8px 12px; border: 1px solid #e8ecf3; border-radius: 999px; color: #77849a; background: #fff; font-size: 12px; text-align: center; }.systemMessage span { margin-right: 7px; color: #5568c8; font-weight: 700; }
+.messageContainer { display: flex; align-items: flex-end; gap: 9px; max-width: 76%; }
+.messageOwn { margin-left: auto; flex-direction: row-reverse; }
+.messageOther { margin-right: auto; }
+.messageContent { min-width: 0; }
+.senderName { margin: 0 0 5px; color: #85887e; font-size: 11px; font-weight: 500; }
+.messageOwn .senderName { text-align: right; }
+.messageAvatar { display: grid; flex: 0 0 auto; place-items: center; width: 28px; height: 28px; border-radius: 9px; color: #5b6051; background: #eeefe9; font-size: 11px; font-weight: 700; }
+.messageBox { padding: 10px 13px; border-radius: 13px 13px 13px 4px; color: #383b34; background: #f0f1ec; line-height: 1.45; }
+.messageOwn .messageBox { border-radius: 13px 13px 4px 13px; color: #fff; background: #505548; }
+.messageBox p { margin: 0; overflow-wrap: anywhere; }
+.messageBox img { vertical-align: middle; }
+.systemMessage { width: fit-content; max-width: 100%; margin: 18px auto; padding: 7px 11px; border: 1px solid #e9eae4; border-radius: 7px; color: #777b70; background: #fafaf8; font-size: 11px; text-align: center; }
+.systemMessage span { margin-right: 7px; color: #626754; font-weight: 600; }
 @media (max-width: 480px) { .messageContainer { max-width: 88%; } }
